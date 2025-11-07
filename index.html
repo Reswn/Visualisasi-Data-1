@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualisasi Data - YouTube Top 100 Songs 2025</title>
+
+    <!-- Chart.js & Papa Parse -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>YouTube Top Songs 2025 Dashboard</h1>
+
+      <div class="controls">
+        <label>
+          Urutkan berdasarkan:
+          <select id="metricSelect">
+            <option value="views" selected>Views</option>
+            <option value="likes">Likes</option>
+            <option value="comments">Comments</option>
+          </select>
+        </label>
+
+        <label>
+          Top N:
+          <input id="topN" type="number" value="10" min="5" max="30" step="1" />
+        </label>
+        <button id="applyBtn">Terapkan</button>
+      </div>
+
+      <!-- Chart utama -->
+      <div class="chart-wrap">
+        <canvas id="songChart"></canvas>
+        <p class="desc">
+          Grafik ini menampilkan <b>Top N lagu YouTube tahun 2025</b> berdasarkan
+          metrik yang dipilih (views, likes, atau comments). Kamu bisa mengganti
+          metrik dan jumlah data menggunakan kontrol di atas untuk melihat
+          perubahan peringkat lagu.
+        </p>
+      </div>
+
+      <!-- Visualisasi tambahan -->
+      <div class="chart-row">
+        <div class="chart-small">
+          <h2>Distribusi Views per Artis (Top 5)</h2>
+          <canvas id="artistChart"></canvas>
+          <p class="desc">
+            Diagram pie ini menunjukkan persentase total <b>views</b> dari lima
+            artis terpopuler di YouTube tahun 2025. Semakin besar bagian, semakin
+            banyak total penonton yang diraih oleh artis tersebut.
+          </p>
+        </div>
+
+        <div class="chart-small">
+          <h2>Rata-rata Views per Ranking</h2>
+          <canvas id="trendChart"></canvas>
+          <p class="desc">
+            Grafik garis ini memperlihatkan <b>rata-rata jumlah views</b> untuk
+            setiap kelompok peringkat (misalnya 1–10, 11–20, dst). Terlihat tren
+            penurunan popularitas seiring dengan turunnya peringkat lagu.
+          </p>
+        </div>
+      </div>
+
+      <div id="meta" class="meta"></div>
+
+      <!-- Ringkasan akhir -->
+      <section class="summary">
+        <h2>Kesimpulan Analisis</h2>
+        <p>
+          Dari visualisasi di atas dapat disimpulkan bahwa lagu-lagu dengan
+          jumlah <b>views</b> tertinggi pada tahun 2025 masih didominasi oleh
+          artis terkenal dan channel besar. Rata-rata jumlah views menurun cukup
+          tajam setelah posisi 30 besar, menandakan konsentrasi popularitas pada
+          kelompok kecil artis papan atas.
+        </p>
+      </section>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
